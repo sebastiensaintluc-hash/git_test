@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Météo géolocalisée</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>Météo du jour</h1>
+        <p>Données détaillées en temps réel (Open-Meteo)</p>
+      </header>
+
+      <section class="panel">
+        <h2>Position actuelle</h2>
+        <p id="geoStatus" class="status">Initialisation de la géolocalisation…</p>
+        <form id="cityForm" class="city-form" novalidate>
+          <label for="cityInput">Ville (fallback)</label>
+          <div class="row">
+            <input id="cityInput" name="city" type="text" placeholder="Ex: Paris" autocomplete="off" />
+            <button type="submit">Rechercher</button>
+          </div>
+          <p id="cityHelp" class="muted">Utilisé si la géolocalisation est refusée ou indisponible.</p>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Aujourd’hui</h2>
+        <p id="todayEmpty" class="status">Aucune donnée chargée.</p>
+        <div id="todayCards" class="cards hidden"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Heure par heure</h2>
+        <p id="hourlyEmpty" class="status">Aucune donnée horaire.</p>
+        <div id="hourlyTableWrapper" class="table-wrapper hidden">
+          <table>
+            <thead>
+              <tr>
+                <th>Heure</th>
+                <th>Temp</th>
+                <th>Ressenti</th>
+                <th>Humidité</th>
+                <th>Précip.</th>
+                <th>Vent</th>
+                <th>UV</th>
+                <th>Visibilité</th>
+              </tr>
+            </thead>
+            <tbody id="hourlyBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Qualité de l’air</h2>
+        <p id="airEmpty" class="status">Aucune donnée AQI.</p>
+        <div id="airCards" class="cards hidden"></div>
+      </section>
+      <section class="panel">
+        <h2>Webcams disponibles</h2>
+        <p id="webcamEmpty" class="status">Aucune webcam chargée.</p>
+        <div id="webcamGrid" class="webcam-grid hidden"></div>
+      </section>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+  </html>
